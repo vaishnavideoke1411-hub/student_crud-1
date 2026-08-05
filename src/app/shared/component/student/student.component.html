@@ -1,0 +1,79 @@
+<div class="container">
+    <!-- <strong><h2 class="bg-info text-white text-center mt-5">Student Crud</h2></strong> -->
+    <div class="row">
+        
+        <div class="col-md-4 mt-4">
+            <div class="card">
+                <div class="card-header text-center">STUDENT DETAILS</div>
+                <div class="card-body bg-dark text-white">
+                    <div>
+                        <label for="fname">First Name : </label>
+                        <input type="text" #fname placeholder="Enter First Name" class="ml-1 form-control">
+                    </div>
+
+                    <div>
+                        <label for="lname" class="mt-2">Last Name :</label>
+                        <input type="text" #lname placeholder="Enter Last Name" class="ml-1 form-control">
+                    </div>
+
+                    <div>
+                        <label for="email" class="mt-2">Email : </label>
+                        <input type="text" #email placeholder="Enter Email" class="ml-1 form-control">
+                    </div>
+
+                    <div class="mt-1 form-group">
+                        <label for="mobile" class="mt=2">Contact Number : </label>
+                        <input type="text" #mobile placeholder="Enter Number" class="ml-1 form-control">
+                    </div>
+
+                    <div class="mt-1 form-group">
+                        <label for="city" class="mt=2">City : </label>
+                        <input type="text" #city placeholder="Enter city" class="ml-1 form-control">
+                    </div>
+
+                    <button *ngIf="!isInEditMode" (click)="onAddStd()" mat-raised-button class="info btn-block" >Add Student</button>
+                    <button *ngIf="isInEditMode" (click)="onUpdate()" mat-raised-button class="info btn-block" >Update Student</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7 mt-4">
+        
+            <table class=" table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Sr. No.</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Student Id</th>
+                        <th>Edit</th>
+                        <th>Update</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor = "let std of studentArr ; index as i">
+                        <td>{{i+1}}</td>
+                        <td>{{std.fname}} {{std.lname}}</td>
+                        <td>{{std.email}}</td>
+                        <td>{{std.mobile}}</td>
+                        <td>{{std.city}}</td>
+                        <td>
+                            <button mat-mini-fab color = "primary" (click)="onEdit(std)">
+                            <mat-icon>edit</mat-icon>
+                            </button>
+                        </td>
+                        <td>
+                            <button mat-mini-fab color="warn" (click)="onRemove(std.id)">
+                            <mat-icon>delete</mat-icon>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        
+    </div>
+</div>
+
+</div>
